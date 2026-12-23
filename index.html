@@ -9,6 +9,9 @@
 <style>
 :root{color-scheme:light;--pink:#ffbccd;--deep:#f792ad;--butter:#ffe183;--red:#d92f4b;--ink:#4b2030;--milk:#fff8f0}
 *{box-sizing:border-box;min-width:0}
+/* Bấm nhanh liên tục không bị zoom; vẫn chụm hai ngón để zoom được */
+html,body,button,.stage,.stage *{touch-action:manipulation}
+button,.stage{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--pink);color:var(--ink);font:500 17px/1.65 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Baloo 2",Nunito,sans-serif;font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
 h1{font-size:clamp(38px,7vw,54px)}
