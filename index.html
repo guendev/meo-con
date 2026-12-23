@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anh xin lỗi em nhé</title>
+<meta name="claude:search" content="Trang xin lỗi dễ thương bằng tiếng Việt, có chú cún to và bé mèo đang dỗi ngồi trên ghế sofa. Người xem xoa đầu mèo để mèo nguôi giận dần, đọc một lá thư ngắn rồi trả lời còn giận hay không. Tông hồng, vàng bơ và đỏ. Còn gọi là thiệp xin lỗi, web làm hòa.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--pink:#ffbccd;--deep:#f792ad;--butter:#ffe183;--red:#d92f4b;--ink:#4b2030;--milk:#fff8f0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pink);color:var(--ink);font:500 17px/1.65 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,7vw,54px)}
+h2{font-size:clamp(30px,5vw,40px)}
+p{margin:0}
+section{padding:clamp(48px,8vw,88px) max(5vw,18px)}
+.in{max-width:1000px;margin:auto}
+button{font:700 17px/1.3 Nunito,sans-serif;color:inherit;cursor:pointer;border:0;min-height:48px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.go{background:var(--red);color:#fff;border-radius:99px;padding:13px 28px;box-shadow:0 5px 0 #9f1a33;transition:transform .12s,box-shadow .12s}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #9f1a33}
+.go.alt{background:var(--milk);color:var(--ink);box-shadow:0 5px 0 #d9a9b1}
+
+/* Cảnh ghế sofa */
+#hero{padding:clamp(28px,5vw,52px) 0 0;text-align:center}
+#hero .top{padding:0 18px;max-width:640px;margin:auto}
+#hero .top p{margin-top:8px;text-wrap:balance}
+.room{background:linear-gradient(var(--pink) 0 78%,var(--butter) 78%);margin-top:20px}
+.stage{max-width:720px;margin:auto;position:relative}
+.talk{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 18px;min-height:78px;align-items:end}
+.talk p{background:var(--milk);border-radius:20px;padding:10px 16px;font-weight:700;line-height:1.4;position:relative;justify-self:center}
+.talk p::after{content:"";position:absolute;bottom:-9px;left:50%;border:10px solid transparent;border-top-color:var(--milk);border-bottom:0;margin-left:-10px}
+.stage svg{display:block;width:100%;height:auto;overflow:visible}
+.act{background:var(--butter);padding:14px 18px 40px}
+.act p{margin-top:16px;font-weight:700}
+#dog,#cat{transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+#cat{cursor:pointer}
+.f,.sun{display:none}
+[data-s="0"] .f0,[data-s="1"] .f1,[data-s="2"] .f2,[data-s="3"] .f3,[data-s="4"] .f4{display:block}
+[data-s="4"] .sad,[data-s="3"] .rain,[data-s="4"] .rain{display:none}
+.glad{display:none}[data-s="4"] .glad,[data-s="3"] .sun,[data-s="4"] .sun{display:block}
+.tail{transform-box:fill-box;transform-origin:0 100%;animation:wag 1.6s ease-in-out infinite alternate}
+.rain{animation:rain .8s linear infinite}
+@keyframes wag{to{transform:rotate(14deg)}}
+@keyframes rain{from{transform:translateY(-16px)}to{transform:translateY(0)}}
+.stage .heart{position:absolute;width:26px;fill:var(--red);pointer-events:none;animation:up 1.3s ease-out forwards}
+@keyframes up{to{transform:translateY(-120px) rotate(18deg);opacity:0}}
+
+/* Lá thư */
+#letter{background:var(--red)}
+.paper{max-width:680px;margin:auto;background:var(--milk);border-radius:8px;padding:clamp(28px,6vw,56px);box-shadow:0 10px 0 #9f1a33;transform:rotate(-1deg)}
+.paper p{margin-top:16px}
+.paper .sign{font:600 21px/1.4 "Baloo 2",Nunito,sans-serif;text-align:right;margin-top:26px}
+
+/* Kết */
+#end{background:#4b2030;color:var(--milk);text-align:center;padding-bottom:0}
+.btns{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:24px 0}
+#end button:focus-visible{outline-color:var(--butter)}
+#reply{max-width:520px;margin:auto;min-height:5em;font-size:18px}
+#end{overflow:hidden}#end svg{overflow:visible;display:block;width:min(100%,560px);margin:auto}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.heart{display:none}}
+</style>
+</head>
+<body>
+
+<section id="hero">
+  <div class="top">
+    <h1>Anh xin lỗi em nhé</h1>
+    <p>Có con cún to xác ngồi đây hối lỗi từ hôm qua đến giờ này.</p>
+  </div>
+  <div class="room">
+    <div class="stage" id="stage" data-s="0">
+      <div class="talk" aria-live="polite"><p id="dogSay">Em ơi…</p><p id="catSay">Hứ.</p></div>
+      <svg viewBox="0 0 600 380" role="img" aria-label="Chú cún to cầm bó hoa ngồi cạnh bé mèo đang dỗi trên ghế sofa">
+        <!-- cửa sổ -->
+        <g>
+          <rect x="222" y="14" width="156" height="132" rx="16" fill="#fff8f0"/>
+          <clipPath id="w"><rect x="232" y="24" width="136" height="112" rx="8"/></clipPath>
+          <g clip-path="url(#w)">
+            <rect x="232" y="24" width="136" height="112" fill="#8fb9dc"/>
+            <g class="rain" stroke="#e6f3ff" stroke-width="3" stroke-linecap="round"><path d="M250 26l-4 12M282 40l-4 12M316 24l-4 12M348 42l-4 12M262 66l-4 12M298 76l-4 12M334 70l-4 12M248 104l-4 12M284 110l-4 12M320 104l-4 12M356 98l-4 12"/></g>
+            <g class="sun"><rect x="232" y="24" width="136" height="112" fill="#ffd9a0"/><circle cx="300" cy="86" r="28" fill="#ff8f6b"/><ellipse cx="258" cy="130" rx="46" ry="24" fill="#fff8f0"/><ellipse cx="346" cy="134" rx="44" ry="22" fill="#fff8f0"/></g>
+          </g>
+          <path d="M300 20v120" stroke="#fff8f0" stroke-width="8"/>
+        </g>
+        <!-- sofa -->
+        <ellipse cx="300" cy="362" rx="272" ry="12" fill="#e9bf55"/>
+        <path d="M80 340v20M520 340v20" stroke="#7a3a2c" stroke-width="14" stroke-linecap="round"/>
+        <path d="M66 300V196q0-46 46-46h376q46 0 46 46v104z" fill="#e8627f"/>
+        <path d="M300 156v140" stroke="#cc4967" stroke-width="4"/>
+        <rect x="50" y="276" width="500" height="68" rx="22" fill="#f47f99"/>
+        <path d="M52 316h496v8q0 20-22 20H74q-22 0-22-20z" fill="#d9536f"/>
+
+        <!-- cún -->
+        <g id="dog" transform="translate(172 296)">
+          <path d="M-74 2C-88-84-52-128 0-128S88-84 74 2z" fill="#c9834f"/>
+          <path d="M74 2C88-84 52-128 0-128c40 20 50 70 34 130z" fill="#ae6a3b"/>
+          <ellipse cy="-34" rx="38" ry="36" fill="#f7dcb8"/>
+          <ellipse cx="-42" cy="0" rx="28" ry="16" fill="#dc9a65"/><ellipse cx="42" cy="0" rx="28" ry="16" fill="#c9834f"/>
+          <ellipse cy="-160" rx="74" ry="60" fill="#d99560"/>
+          <path d="M-58-202C-98-210-112-164-94-128c12 18 32 4 30-18zM58-202c40-8 54 38 36 74-12 18-32 4-30-18z" fill="#8f5230"/>
+          <path d="M-14-218q14-14 28 0l-4 50h-20z" fill="#f7dcb8"/>
+          <ellipse cy="-136" rx="38" ry="28" fill="#f7dcb8"/>
+          <ellipse cy="-150" rx="13" ry="9" fill="#4b2030"/><ellipse cx="-4" cy="-153" rx="4" ry="2" fill="#fff8f0"/>
+          <g fill="#f58b86"><ellipse cx="-50" cy="-140" rx="11" ry="7"/><ellipse cx="50" cy="-140" rx="11" ry="7"/></g>
+          <g class="sad">
+            <circle cx="-32" cy="-168" r="11" fill="#4b2030"/><circle cx="32" cy="-168" r="11" fill="#4b2030"/>
+            <g fill="#fff"><circle cx="-28" cy="-172" r="4"/><circle cx="36" cy="-172" r="4"/><circle cx="-36" cy="-163" r="2.5"/><circle cx="28" cy="-163" r="2.5"/></g>
+            <path d="M-46-186l18-8M46-186l-18-8M-12-124q12-12 24 0" fill="none" stroke="#4b2030" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <g class="glad" fill="none" stroke="#4b2030" stroke-width="5" stroke-linecap="round"><path d="M-44-164q12-14 24 0M20-164q12-14 24 0M-16-132q8 10 16 0 8 10 16 0"/></g>
+          <!-- bó hoa -->
+          <g transform="translate(6 -44)">
+            <path d="M0 40L-26-16h52z" fill="#fff8f0"/><path d="M0 40L26-16H6z" fill="#ffe183"/>
+            <circle cx="-17" cy="-24" r="14" fill="#d92f4b"/><circle cx="17" cy="-24" r="14" fill="#d92f4b"/><circle cy="-36" r="15" fill="#ff8fa8"/>
+            <g fill="#ffe183"><circle cx="-17" cy="-24" r="5"/><circle cx="17" cy="-24" r="5"/><circle cy="-36" r="5"/></g>
+          </g>
+          <ellipse cx="-20" cy="-22" rx="20" ry="13" fill="#dc9a65"/><ellipse cx="28" cy="-22" rx="20" ry="13" fill="#c9834f"/>
+        </g>
+
+        <!-- mèo -->
+        <g id="cat" transform="translate(444 296)">
+          <path class="tail" d="M44-6c46 4 48-36 30-48" fill="none" stroke="#f2a65a" stroke-width="16" stroke-linecap="round"/>
+          <path d="M-52 4C-60-60-32-88 0-88S60-60 52 4z" fill="#fff8f0"/>
+          <path d="M52 4C60-60 32-88 0-88c26 16 34 54 22 92z" fill="#f3dcc8"/>
+          <path d="M-48-134l-2-46 36 24zM48-134l2-46-36 24z" fill="#f2a65a"/>
+          <ellipse cy="-118" rx="56" ry="46" fill="#fff8f0"/>
+          <path d="M6-164c34 0 52 22 50 48-24 2-44-14-50-48z" fill="#f2a65a"/>
+          <path d="M-36-80q36 20 72 0l4 14q-40 20-80 0z" fill="#d92f4b"/>
+          <!-- quay lưng -->
+          <g class="f f0"><path d="M-56-118a56 46 0 01112 0c0 14-8 28-22 36h-68c-14-8-22-22-22-36z" fill="#fff8f0"/><path d="M6-164c34 0 52 22 50 48-24 2-44-14-50-48z" fill="#f2a65a"/><path d="M-12-160v20M0-162v26M-24-156v14M-14-44h28M-10-28h20" stroke="#f2a65a" stroke-width="6" stroke-linecap="round"/><path d="M64-176l10-14M76-164l16-6M50-184l2-16" stroke="#d92f4b" stroke-width="6" stroke-linecap="round"/></g>
+          <!-- liếc -->
+          <g class="f f1" fill="none" stroke="#4b2030" stroke-width="5" stroke-linecap="round"><path d="M-46-128l14 4M-14-124l16-4M-28-98q6-6 12 0"/><circle cx="-40" cy="-116" r="3.5" fill="#4b2030"/><circle cx="-8" cy="-116" r="3.5" fill="#4b2030"/><path d="M-26-108h4"/></g>
+          <!-- phụng phịu -->
+          <g class="f f2"><g fill="#f58b86"><ellipse cx="-38" cy="-104" rx="10" ry="7"/><ellipse cx="38" cy="-104" rx="10" ry="7"/></g><g fill="none" stroke="#4b2030" stroke-width="5" stroke-linecap="round"><path d="M-34-132l16 6M34-132l-16 6M-6-94q6-7 12 0M-2-106h4"/><circle cx="-24" cy="-116" r="5" fill="#4b2030"/><circle cx="24" cy="-116" r="5" fill="#4b2030"/></g></g>
+          <!-- ngại -->
+          <g class="f f3"><g fill="#f58b86"><ellipse cx="-38" cy="-104" rx="12" ry="8"/><ellipse cx="38" cy="-104" rx="12" ry="8"/></g><g fill="#4b2030"><circle cx="-24" cy="-118" r="9"/><circle cx="24" cy="-118" r="9"/></g><g fill="#fff"><circle cx="-27" cy="-121" r="3.5"/><circle cx="21" cy="-121" r="3.5"/></g><path d="M-2-106h4M-6-97h12" stroke="#4b2030" stroke-width="5" stroke-linecap="round"/></g>
+          <!-- hết dỗi -->
+          <g class="f f4"><g fill="#f58b86"><ellipse cx="-38" cy="-104" rx="13" ry="9"/><ellipse cx="38" cy="-104" rx="13" ry="9"/></g><path d="M-34-116q10-12 20 0M14-116q10-12 20 0M-12-102q6 8 12 0 6 8 12 0" fill="none" stroke="#4b2030" stroke-width="5" stroke-linecap="round"/></g>
+          <ellipse cx="-24" cy="2" rx="18" ry="11" fill="#fff8f0"/><ellipse cx="24" cy="2" rx="18" ry="11" fill="#f3dcc8"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="act">
+    <button class="go" id="pet">Xoa đầu mèo một cái</button>
+    <p id="hint">Mèo vẫn đang quay lưng.</p>
+  </div>
+</section>
+
+<section id="letter">
+  <div class="paper">
+    <h2>Em à,</h2>
+    <p>Hôm qua anh nóng tính, to tiếng với em. Đấy là lỗi của anh, em dỗi là đúng rồi.</p>
+    <p>Mà em thử nghĩ xem, anh em bình thường chắc chẳng ai làm hẳn cái web để xin lỗi nhau đâu nhỉ.</p>
+    <p>Thôi, em hiểu thế nào thì hiểu.</p>
+    <p class="sign">Anh, hôm qua to tiếng,<br>hôm nay bé tí</p>
+  </div>
+</section>
+
+<section id="end">
+  <h2>Em còn giận anh không?</h2>
+  <div class="btns"><button class="go alt" id="still">Còn một tí</button><button class="go" id="ok">Hết rồi</button></div>
+  <p id="reply" aria-live="polite">Cứ nói thật nhé, câu nào anh cũng nghe.</p>
+  <svg viewBox="0 0 560 270" role="img" aria-label="Cún và mèo ngồi sát nhau ngắm trăng, hai cái đuôi cuộn thành hình trái tim">
+    <circle cx="280" cy="112" r="104" fill="#ffe183"/><circle cx="240" cy="70" r="13" fill="#f5cf62"/><circle cx="330" cy="58" r="8" fill="#f5cf62"/>
+    <g fill="#ffe183"><circle cx="70" cy="70" r="3"/><circle cx="120" cy="30" r="2"/><circle cx="460" cy="40" r="3"/><circle cx="505" cy="100" r="2"/><circle cx="130" cy="130" r="2"/></g>
+    <path d="M-2000 271v-33h2000q280-56 560 0h2000v33z" fill="#f792ad"/>
+    <path d="M172 222c-4-62 18-92 50-92s56 30 52 92z" fill="#c9834f"/><ellipse cx="224" cy="112" rx="42" ry="35" fill="#d99560"/><path d="M190 90c-22 0-26 26-16 48 8 8 18 0 18-12zM258 90c22 0 26 26 16 48-8 8-18 0-18-12z" fill="#8f5230"/>
+    <g transform="rotate(-7 316 220)"><path d="M280 222c-4-46 14-66 36-66s40 20 36 66z" fill="#fff8f0"/><path d="M286 126l-2-28 24 14zM346 126l2-28-24 14z" fill="#f2a65a"/><ellipse cx="316" cy="136" rx="36" ry="30" fill="#fff8f0"/><path d="M309 109v12M317 107v15M325 109v12" stroke="#f2a65a" stroke-width="4" stroke-linecap="round"/><path d="M292 160q24 12 48 0l2 9q-26 12-52 0z" fill="#d92f4b"/></g>
+    <g fill="none" stroke-width="11" stroke-linecap="round"><path d="M234 216C222 184 262 176 276 200" stroke="#8f5230" transform="translate(0 6)"/><path d="M234 222c4 16 24 24 42 36" stroke="#8f5230"/><path d="M318 222C330 190 290 182 276 206M318 222c-4 16-24 24-42 36" stroke="#f2a65a"/></g>
+  </svg>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Sửa lời thoại ở đây: [cún nói, mèo nói, dòng chú thích, chữ trên nút, vị trí cún, vị trí mèo] */
+const steps=[
+ ['Em ơi…','Hứ.','Mèo vẫn đang quay lưng.','Xoa đầu mèo một cái',172,444],
+ ['Anh sai rồi.','Xoa cái gì mà xoa.','Mèo chịu liếc sang rồi.','Xoa thêm cái nữa',186,444],
+ ['Anh xin lỗi em.','Hôm qua to tiếng lắm cơ mà.','Vẫn phụng phịu, nhưng quay lại rồi.','Xoa khẽ thôi nhé',204,440],
+ ['Anh ngồi gần tí được không?','…Tuỳ anh.','Mưa tạnh rồi đấy.','Xoa cái cuối',232,428],
+ ['Hết dỗi anh rồi à?','Tại lạnh nên mới cho dựa thôi đấy.','Hai đứa ngồi sát nhau, chắc tại ghế chật.','Xoa nữa, vì thích',262,392]
+];
+let s=0;
+function show(){
+ const [d,c,h,b,x,y]=steps[s];
+ $('stage').dataset.s=s;
+ $('dogSay').textContent=d;$('catSay').textContent=c;$('hint').textContent=h;$('pet').textContent=b;
+ $('dog').style.transform=`translate(${x}px,296px)`;
+ $('cat').style.transform=`translate(${y}px,296px) rotate(${s===4?-6:0}deg)`;
+}
+function hearts(n){
+ if(calm)return;
+ for(let i=0;i<n;i++){
+  const e=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  e.setAttribute('viewBox','0 0 24 22');e.setAttribute('class','heart');
+  e.innerHTML='<path d="M12 21C-6 9 4-3 12 5c8-8 18 4 0 16z"/>';
+  e.style.cssText=`left:${50+Math.random()*32}%;top:${40+Math.random()*18}%;animation-delay:${i*.09}s`;
+  e.addEventListener('animationend',()=>e.remove());
+  $('stage').append(e);
+ }
+}
+function pet(){if(s<4)s++;show();hearts(s+1)}
+$('pet').onclick=pet;$('cat').onclick=pet;show();
+
+$('still').onclick=()=>$('reply').textContent='Ừ, em cứ giận đi, anh không giục đâu. Bao giờ muốn nói chuyện thì ới anh một tiếng, anh vẫn ở đây.';
+$('ok').onclick=()=>$('reply').textContent='Thật nhá? Thế hôm nào mình đi ăn nhé, anh mời. Hai anh em thôi, đừng rủ thêm ai đấy.';
+}
+</script>
+</body>
+</html>
